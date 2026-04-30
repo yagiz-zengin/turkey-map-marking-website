@@ -1,0 +1,208 @@
+/* --- GENEL AYARLAR VE RENK PALETİ --- */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #2c3e50;
+    --card-bg: #ffffff;
+    --map-default: #bdc3c7;
+    --map-hover: #3498db;     /* Üzerine gelince mavi */
+    --visited-color: #2ecc71; /* Gezildi: Yeşil */
+    --cross-color: #e74c3c;   /* Gidilmedi: Kırmızı */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- ANA KONTEYNER --- */
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 30px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header p {
+    color: #7f8c8d;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* --- HARİTA ALANI --- */
+.map-container {
+    margin-top: 20px;
+    border: 2px dashed #ecf0f1;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafbfc;
+}
+
+#turkey-map {
+    width: 100%;
+    max-height: 500px;
+}
+
+.city-path {
+    fill: var(--map-default);
+    stroke: #ffffff;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.3s ease, transform 0.1s ease;
+}
+
+/* Şehrin üzerine gelince */
+.city-path:hover {
+    fill: var(--map-hover);
+}
+
+/* JavaScript ile dinamik olarak eklenecek durum sınıfları */
+.city-path.visited {
+    fill: var(--visited-color);
+}
+
+.city-path.cross {
+    fill: var(--cross-color);
+}
+
+/* --- AÇILIR PENCERE (MODAL) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Yumuşak açılış efekti */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Javascript ile bu sınıf eklenip çıkarılacak */
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.modal-box {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #95a5a6;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--cross-color);
+}
+
+#modal-city-name {
+    margin-bottom: 20px;
+    color: var(--text-color);
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+/* --- FORM ELEMANLARI --- */
+.status-options {
+    margin-bottom: 20px;
+}
+
+.status-options p {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.status-options label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    transition: background 0.2s ease;
+}
+
+.status-options label:hover {
+    background: #e2e6ea;
+}
+
+.note-section {
+    margin-bottom: 20px;
+}
+
+.note-section label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+#city-notes {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    resize: vertical; /* Sadece dikeyde büyütülebilir */
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#city-notes:focus {
+    outline: none;
+    border-color: var(--map-hover);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--map-hover);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.save-btn:hover {
+    background-color: #2980b9;
+}
